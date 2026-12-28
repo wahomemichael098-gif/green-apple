@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Apple | Trading indicators</title>
+<style>
+:root{--bg:#0d110e;--card:#151b16;--line:#243026;--txt:#f1f5f2;--mut:#8fa095;--g:#3ddc84;--g2:#1f8f4e;--r:#f26b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:30px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(160deg,#6cf0a4,#1f8f4e);display:inline-block;box-shadow:0 0 18px rgba(61,220,132,.45)}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:18px}
+.hero{text-align:center;padding:48px 0 36px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 14px;line-height:1.1}
+.hero h1 span{color:var(--g);text-shadow:0 0 26px rgba(61,220,132,.35)}
+.hero p{color:var(--mut);max-width:560px;margin:0 auto 22px;font-size:17px}
+.btn{background:var(--g);color:#06210f;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0 40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step b{color:var(--g);font-size:13px}
+h2{font-size:24px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-bottom:46px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card.open{border-color:var(--g2);box-shadow:0 0 24px rgba(61,220,132,.12)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.top h3{margin:0;font-size:18px}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut);white-space:nowrap}
+.status{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.locked .status{background:#2a1c1c;color:var(--r)}
+.open .status{background:#14301f;color:var(--g)}
+.desc{color:var(--mut);font-size:14px;margin:0}
+.how{position:relative;background:#101612;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.how h4{margin:0 0 6px;font-size:13px;color:var(--g);letter-spacing:.05em;text-transform:uppercase}
+.how ol{margin:0;padding-left:18px;font-size:14px}
+.locked .how ol{filter:blur(5px);user-select:none;pointer-events:none}
+.lock{position:absolute;inset:34px 0 0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--txt)}
+.open .lock{display:none}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}
+.price{font-size:22px;font-weight:700}
+.price small{font-size:12px;color:var(--mut);font-weight:400}
+.dl{display:none}
+.open .dl{display:inline-block}
+.open .buy{display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+.modal.on{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;max-width:400px}
+.box h3{margin:0 0 4px}
+.box input{width:100%;background:#0f1410;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);font-size:15px;margin:12px 0}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.note{font-size:12px;color:var(--mut);margin-top:12px}
+.faq{display:grid;gap:10px;margin-bottom:40px}
+.faq div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--mut)}
+.faq b{color:var(--txt)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 0 30px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(61,220,132,.45))"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8af5b4"/><stop offset="1" stop-color="#1f8f4e"/></linearGradient></defs><path d="M32 19C27 15 17 16 13 25C9 35 14 48 22 55C26 58 29 56 32 56C35 56 38 58 42 55C50 48 55 35 51 25C47 16 37 15 32 19Z" fill="url(#ag)"/><ellipse cx="21" cy="30" rx="3" ry="7" fill="#fff" opacity=".28" transform="rotate(12 21 30)"/><path d="M32 19C32 13 34 9 38 6" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 13C40 6 48 6 53 9C50 16 42 17 36 13Z" fill="#6cf0a4"/></svg>Green Apple</div>
+    <div><a href="#shop">Indicators</a><a href="#faq">Help</a></div>
+  </nav>
+
+  <section class="hero">
+    <h1>Trade cleaner with <span>Green Apple</span> indicators</h1>
+    <p>Price action tools for TradingView and MT5. Browse for free, pay once, and unlock the file and the full how-to guide.</p>
+    <button class="btn" onclick="document.getElementById('shop').scrollIntoView()">See indicators</button>
+  </section>
+
+  <section class="steps">
+    <div class="step"><b>1. Pick</b><br>Choose an indicator and read what it does.</div>
+    <div class="step"><b>2. Pay</b><br>Pay with M-Pesa or card. It takes under a minute.</div>
+    <div class="step"><b>3. Unlock</b><br>The download and the guide open up straight away.</div>
+  </section>
+
+  <section id="shop">
+    <h2>Indicators</h2>
+    <p class="sub">Tap Unlock on any card to see the pay flow. This is a demo, so no real payment is taken.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="faq">
+    <h2>Quick help</h2>
+    <div class="faq">
+      <div><b>How do I install a TradingView indicator?</b><br>Open the Pine Editor, paste the code, click Save, then Add to chart.</div>
+      <div><b>How do I install an MT5 file?</b><br>In MT5 choose File, Open Data Folder, MQL5, Indicators. Drop the file there, restart MT5, then drag it onto your chart.</div>
+      <div><b>Do these give buy or sell signals?</b><br>No. They mark structure and levels. You make the trading decision and manage your own risk.</div>
+    </div>
+  </section>
+  <footer>Green Apple. Trading involves risk. Indicators are tools, not financial advice.</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mt">Unlock</h3>
+    <div style="color:var(--mut);font-size:14px" id="ms"></div>
+    <input id="phone" inputmode="tel" placeholder="M-Pesa number, e.g. 0712 345 678">
+    <div class="row">
+      <button class="btn ghost" onclick="closeM()">Cancel</button>
+      <button class="btn" onclick="pay()">Pay now</button>
+    </div>
+    <div class="note" id="note">You would get an M-Pesa prompt on your phone. In this demo, Pay now unlocks instantly.</div>
+  </div>
+</div>
+
+<script>
+var items=[
+{id:'cs',name:'Candle Story',tag:'TradingView',price:1500,desc:'Reads the last five candles and tells you in plain words what buyers and sellers did, with an if/then guide on the latest candle.',how:['Add the indicator to any chart and any timeframe.','Read the side panel from candle 1 (oldest) to candle 5 (latest).','Check the if/then section before you plan an entry.','Use higher timeframes first for bias, then drop down to refine.']},
+{id:'kl',name:'Key Levels',tag:'TradingView',price:2000,desc:'Draws thin, clean key level bands from swing highs and lows, and highlights the strongest level in pale green.',how:['Add it to your chart and turn on the daily levels.','Wait for price to reach a pale green level.','Look for rejection and a big body candle before you act.','Use the single switch in settings to hide all drawings.']},
+{id:'le',name:'Liquidity Entry Zones',tag:'TradingView',price:3000,desc:'Marks liquidity sweeps and shows the entry, stop loss and take profit boxes, with historic trades on the chart.',how:['Add it on a 1H or 15m chart of your pair.','Wait for the sweep, then for price to tap the zone.','Place your stop and target from the boxes shown.','Review the historic boxes to see how the setup has behaved.']},
+{id:'apa',name:'APA Engine',tag:'MT5 EA',price:5000,desc:'Trades the APA liquidity engineering idea on the 15 minute chart with a fixed 2R target and a default stop from the entry point.',how:['Install the file in the MT5 Experts folder and restart.','Attach it to a 15 minute chart and allow algo trading.','Start on a demo account and keep the lot size small.','Check the journal tab to review each trade it took.']}
+];
+var open={},cur=null;
+function fmt(n){return 'KES '+n.toLocaleString()}
+function render(){
+ document.getElementById('grid').innerHTML=items.map(function(it){
+  var o=open[it.id];
+  return '<div class="card '+(o?'open':'locked')+'"><div class="top"><div><h3>'+it.name+'</h3><span class="tag">'+it.tag+'</span></div><span class="status">'+(o?'Unlocked':'Locked')+'</span></div>'+
+  '<p class="desc">'+it.desc+'</p>'+
+  '<div class="how"><h4>How to use</h4><ol>'+it.how.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ol><div class="lock">Unlock to read the full guide</div></div>'+
+  '<div class="foot"><div class="price">'+fmt(it.price)+'<small> one time</small></div><button class="btn buy" onclick="openM(\''+it.id+'\')">Unlock</button><button class="btn dl" onclick="alert(\'In the real site, the download starts here.\')">Download</button></div></div>';
+ }).join('');
+}
+function openM(id){cur=items.filter(function(i){return i.id===id})[0];document.getElementById('mt').textContent='Unlock '+cur.name;document.getElementById('ms').textContent=fmt(cur.price)+', one time payment';document.getElementById('modal').classList.add('on')}
+function closeM(){document.getElementById('modal').classList.remove('on')}
+function pay(){
+ var p=document.getElementById('phone').value.replace(/\s/g,'');
+ if(p.length<9){document.getElementById('note').textContent='Enter your M-Pesa number first.';return}
+ open[cur.id]=true;closeM();render();
+}
+render();
+</script>
+</body>
+</html>
