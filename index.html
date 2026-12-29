@@ -1,141 +1,723 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Green Apple | Trading indicators</title>
-<style>
-:root{--bg:#0d110e;--card:#151b16;--line:#243026;--txt:#f1f5f2;--mut:#8fa095;--g:#3ddc84;--g2:#1f8f4e;--r:#f26b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
-.logo i{width:30px;height:30px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(160deg,#6cf0a4,#1f8f4e);display:inline-block;box-shadow:0 0 18px rgba(61,220,132,.45)}
-nav a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:18px}
-.hero{text-align:center;padding:48px 0 36px}
-.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 14px;line-height:1.1}
-.hero h1 span{color:var(--g);text-shadow:0 0 26px rgba(61,220,132,.35)}
-.hero p{color:var(--mut);max-width:560px;margin:0 auto 22px;font-size:17px}
-.btn{background:var(--g);color:#06210f;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g2)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0 40px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.step b{color:var(--g);font-size:13px}
-h2{font-size:24px;margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-bottom:46px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.card.open{border-color:var(--g2);box-shadow:0 0 24px rgba(61,220,132,.12)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.top h3{margin:0;font-size:18px}
-.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut);white-space:nowrap}
-.status{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
-.locked .status{background:#2a1c1c;color:var(--r)}
-.open .status{background:#14301f;color:var(--g)}
-.desc{color:var(--mut);font-size:14px;margin:0}
-.how{position:relative;background:#101612;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.how h4{margin:0 0 6px;font-size:13px;color:var(--g);letter-spacing:.05em;text-transform:uppercase}
-.how ol{margin:0;padding-left:18px;font-size:14px}
-.locked .how ol{filter:blur(5px);user-select:none;pointer-events:none}
-.lock{position:absolute;inset:34px 0 0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--txt)}
-.open .lock{display:none}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}
-.price{font-size:22px;font-weight:700}
-.price small{font-size:12px;color:var(--mut);font-weight:400}
-.dl{display:none}
-.open .dl{display:inline-block}
-.open .buy{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
-.modal.on{display:flex}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;max-width:400px}
-.box h3{margin:0 0 4px}
-.box input{width:100%;background:#0f1410;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--txt);font-size:15px;margin:12px 0}
-.row{display:flex;gap:10px}
-.row .btn{flex:1}
-.note{font-size:12px;color:var(--mut);margin-top:12px}
-.faq{display:grid;gap:10px;margin-bottom:40px}
-.faq div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--mut)}
-.faq b{color:var(--txt)}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:20px 0 30px;border-top:1px solid var(--line)}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Apple – Free Document Downloader</title>
+  <meta name="description" content="Green Apple – the best free tool to instantly save any document, book, or presentation as a high-quality PDF. No login or subscription required.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #2E8B57;
+      --primary-dark: #246B45;
+      --primary-light: #3CB371;
+      --accent: #90EE90;
+      --bg: #f0f7f2;
+      --card-bg: #ffffff;
+      --text: #1a2e22;
+      --text-light: #4a6354;
+      --shadow: 0 10px 30px -5px rgba(46, 139, 87, 0.15);
+      --shadow-hover: 0 15px 40px -5px rgba(46, 139, 87, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background: white;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(46, 139, 87, 0.25);
+      border: 2px solid #e8f5ee;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #e8f5ee 0%, #d4edda 50%, #c3e6cb 100%);
+      padding: 80px 0 90px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(144, 238, 144, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--text);
+      position: relative;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      position: relative;
+    }
+
+    /* Form */
+    .form-container {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 12px;
+      background: white;
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .input-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .input-icon {
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    .url-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      padding: 14px 0;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .url-input::placeholder {
+      color: #a0b5a8;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border: none;
+      padding: 0 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(46, 139, 87, 0.35);
+    }
+
+    /* Sections */
+    .seo-section {
+      padding: 80px 0;
+    }
+
+    .seo-section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .seo-section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .seo-section-header p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-bottom: 50px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(46, 139, 87, 0.08);
+    }
+
+    .step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .step-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .step-card p {
+      color: var(--text-light);
+      font-size: 0.98rem;
+    }
+
+    /* Pro Trick */
+    .pro-trick-card {
+      background: linear-gradient(135deg, #2E8B57 0%, #246B45 100%);
+      color: white;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .pro-trick-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pro-trick-header i {
+      font-size: 1.5rem;
+      color: #90EE90;
+    }
+
+    .pro-trick-header h3 {
+      font-size: 1.3rem;
+    }
+
+    .pro-trick-card p {
+      opacity: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .pro-trick-url {
+      background: rgba(255,255,255,0.15);
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    .pro-trick-url strong {
+      color: #90EE90;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-item {
+      background: white;
+      border-radius: 18px;
+      padding: 28px 24px;
+      display: flex;
+      gap: 18px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(46, 139, 87, 0.06);
+    }
+
+    .feature-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      background: linear-gradient(135deg, #e8f5ee 0%, #d4edda 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.35rem;
+    }
+
+    .feature-content h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .feature-content p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      overflow: hidden;
+      border: 1px solid rgba(46, 139, 87, 0.08);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover {
+      background: #f8fbf9;
+    }
+
+    .faq-question i {
+      color: var(--primary);
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-answer p {
+      padding: 0 24px 20px;
+      color: var(--text-light);
+    }
+
+    /* Footer */
+    .footer {
+      background: #1a2e22;
+      color: #c8d9ce;
+      padding: 50px 0 30px;
+      margin-top: 40px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #c8d9ce;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #90EE90;
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .input-group {
+        flex-direction: column;
+        padding: 12px;
+      }
+
+      .btn-primary {
+        padding: 14px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 50px 0 60px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <div class="logo"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(61,220,132,.45))"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8af5b4"/><stop offset="1" stop-color="#1f8f4e"/></linearGradient></defs><path d="M32 19C27 15 17 16 13 25C9 35 14 48 22 55C26 58 29 56 32 56C35 56 38 58 42 55C50 48 55 35 51 25C47 16 37 15 32 19Z" fill="url(#ag)"/><ellipse cx="21" cy="30" rx="3" ry="7" fill="#fff" opacity=".28" transform="rotate(12 21 30)"/><path d="M32 19C32 13 34 9 38 6" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 13C40 6 48 6 53 9C50 16 42 17 36 13Z" fill="#6cf0a4"/></svg>Green Apple</div>
-    <div><a href="#shop">Indicators</a><a href="#faq">Help</a></div>
-  </nav>
 
-  <section class="hero">
-    <h1>Trade cleaner with <span>Green Apple</span> indicators</h1>
-    <p>Price action tools for TradingView and MT5. Browse for free, pay once, and unlock the file and the full how-to guide.</p>
-    <button class="btn" onclick="document.getElementById('shop').scrollIntoView()">See indicators</button>
-  </section>
-
-  <section class="steps">
-    <div class="step"><b>1. Pick</b><br>Choose an indicator and read what it does.</div>
-    <div class="step"><b>2. Pay</b><br>Pay with M-Pesa or card. It takes under a minute.</div>
-    <div class="step"><b>3. Unlock</b><br>The download and the guide open up straight away.</div>
-  </section>
-
-  <section id="shop">
-    <h2>Indicators</h2>
-    <p class="sub">Tap Unlock on any card to see the pay flow. This is a demo, so no real payment is taken.</p>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="faq">
-    <h2>Quick help</h2>
-    <div class="faq">
-      <div><b>How do I install a TradingView indicator?</b><br>Open the Pine Editor, paste the code, click Save, then Add to chart.</div>
-      <div><b>How do I install an MT5 file?</b><br>In MT5 choose File, Open Data Folder, MQL5, Indicators. Drop the file there, restart MT5, then drag it onto your chart.</div>
-      <div><b>Do these give buy or sell signals?</b><br>No. They mark structure and levels. You make the trading decision and manage your own risk.</div>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <!-- Real Green Apple Logo -->
+        <img src="data:image/jpeg;base64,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" alt="Green Apple Logo">
+        Green <span>Apple</span>
+      </a>
     </div>
-  </section>
-  <footer>Green Apple. Trading involves risk. Indicators are tools, not financial advice.</footer>
-</div>
+  </header>
 
-<div class="modal" id="modal">
-  <div class="box">
-    <h3 id="mt">Unlock</h3>
-    <div style="color:var(--mut);font-size:14px" id="ms"></div>
-    <input id="phone" inputmode="tel" placeholder="M-Pesa number, e.g. 0712 345 678">
-    <div class="row">
-      <button class="btn ghost" onclick="closeM()">Cancel</button>
-      <button class="btn" onclick="pay()">Pay now</button>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Free <span>Green Apple</span> Document Downloader</h1>
+        <p class="subtitle">Instantly save any document, book, or presentation as a high-quality PDF. Fast, free, and no login required.</p>
+
+        <div class="form-container">
+          <form id="download-form">
+            <div class="input-group">
+              <div class="input-wrapper">
+                <div class="input-icon">
+                  <i class="fa-solid fa-link"></i>
+                </div>
+                <input type="url" id="scribd-url" class="url-input" 
+                       placeholder="Paste document URL here..." required>
+              </div>
+              <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-download"></i> Download PDF
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="seo-section">
+      <div class="container">
+        <div class="seo-section-header">
+          <h2>How to Download with Green Apple</h2>
+          <p>Simple, fast, and completely free. Just three easy steps.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Find the Document</h3>
+            <p>Open the document or presentation you want. Copy the full URL from your browser’s address bar.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Paste the Link</h3>
+            <p>Paste the URL into the box above and click the green “Download PDF” button.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Save Your PDF</h3>
+            <p>Wait a few seconds. Your high-quality PDF will be ready to download instantly.</p>
+          </div>
+        </div>
+
+        <div class="pro-trick-card">
+          <div class="pro-trick-header">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>Pro Tip – Even Faster!</h3>
+          </div>
+          <p>Just add the word <strong>green</strong> before the domain in the address bar and press Enter.</p>
+          <div class="pro-trick-url">
+            https://www.<strong>green</strong>apple.com/document/12345/Book-Title
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section class="seo-section" style="background: white; padding: 80px 0;">
+      <div class="container">
+        <div class="seo-section-header">
+          <h2>Why Choose Green Apple?</h2>
+          <p>Designed to be fast, simple, and reliable.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-unlock"></i></div>
+            <div class="feature-content">
+              <h3>No Login Needed</h3>
+              <p>No accounts, no emails, no personal information required.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-infinity"></i></div>
+            <div class="feature-content">
+              <h3>Unlimited Downloads</h3>
+              <p>Download as many files as you want. Completely free.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="feature-content">
+              <h3>High-Quality PDFs</h3>
+              <p>Clear text and sharp images every time.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="feature-content">
+              <h3>Lightning Fast</h3>
+              <p>Most documents are ready in under 30 seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who is it for -->
+    <section class="seo-section">
+      <div class="container">
+        <div class="seo-section-header">
+          <h2>Perfect For</h2>
+          <p>Anyone who needs offline access to important documents.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="feature-content">
+              <h3>Students & Educators</h3>
+              <p>Study materials, notes, and research papers offline.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="feature-content">
+              <h3>Professionals</h3>
+              <p>Reports, presentations, and manuals on the go.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-flask"></i></div>
+            <div class="feature-content">
+              <h3>Researchers</h3>
+              <p>Archive papers and build your personal library.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+            <div class="feature-content">
+              <h3>Casual Readers</h3>
+              <p>Ebooks and guides for offline reading anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="seo-section" style="background: white;">
+      <div class="container">
+        <div class="seo-section-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              Is Green Apple free to use?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Completely free. No subscriptions, no hidden fees, and no registration required.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              What types of links are supported?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>We support standard document links (/document/), book links (/doc/), and presentation links (/presentation/).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I use it on my phone?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Absolutely. The site is fully mobile-friendly. Just paste the link and download the PDF to your phone.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How long does a download take?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Most documents are ready in 10–30 seconds, depending on the size and number of pages.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Are the PDFs safe?
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Files are generated securely and automatically deleted from our servers shortly after you download them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/contact">Contact</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/disclaimer">Disclaimer</a>
+      </div>
+      <div class="footer-copy">
+        © 2026 Green Apple. All rights reserved.
+      </div>
     </div>
-    <div class="note" id="note">You would get an M-Pesa prompt on your phone. In this demo, Pay now unlocks instantly.</div>
-  </div>
-</div>
+  </footer>
 
-<script>
-var items=[
-{id:'cs',name:'Candle Story',tag:'TradingView',price:1500,desc:'Reads the last five candles and tells you in plain words what buyers and sellers did, with an if/then guide on the latest candle.',how:['Add the indicator to any chart and any timeframe.','Read the side panel from candle 1 (oldest) to candle 5 (latest).','Check the if/then section before you plan an entry.','Use higher timeframes first for bias, then drop down to refine.']},
-{id:'kl',name:'Key Levels',tag:'TradingView',price:2000,desc:'Draws thin, clean key level bands from swing highs and lows, and highlights the strongest level in pale green.',how:['Add it to your chart and turn on the daily levels.','Wait for price to reach a pale green level.','Look for rejection and a big body candle before you act.','Use the single switch in settings to hide all drawings.']},
-{id:'le',name:'Liquidity Entry Zones',tag:'TradingView',price:3000,desc:'Marks liquidity sweeps and shows the entry, stop loss and take profit boxes, with historic trades on the chart.',how:['Add it on a 1H or 15m chart of your pair.','Wait for the sweep, then for price to tap the zone.','Place your stop and target from the boxes shown.','Review the historic boxes to see how the setup has behaved.']},
-{id:'apa',name:'APA Engine',tag:'MT5 EA',price:5000,desc:'Trades the APA liquidity engineering idea on the 15 minute chart with a fixed 2R target and a default stop from the entry point.',how:['Install the file in the MT5 Experts folder and restart.','Attach it to a 15 minute chart and allow algo trading.','Start on a demo account and keep the lot size small.','Check the journal tab to review each trade it took.']}
-];
-var open={},cur=null;
-function fmt(n){return 'KES '+n.toLocaleString()}
-function render(){
- document.getElementById('grid').innerHTML=items.map(function(it){
-  var o=open[it.id];
-  return '<div class="card '+(o?'open':'locked')+'"><div class="top"><div><h3>'+it.name+'</h3><span class="tag">'+it.tag+'</span></div><span class="status">'+(o?'Unlocked':'Locked')+'</span></div>'+
-  '<p class="desc">'+it.desc+'</p>'+
-  '<div class="how"><h4>How to use</h4><ol>'+it.how.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ol><div class="lock">Unlock to read the full guide</div></div>'+
-  '<div class="foot"><div class="price">'+fmt(it.price)+'<small> one time</small></div><button class="btn buy" onclick="openM(\''+it.id+'\')">Unlock</button><button class="btn dl" onclick="alert(\'In the real site, the download starts here.\')">Download</button></div></div>';
- }).join('');
-}
-function openM(id){cur=items.filter(function(i){return i.id===id})[0];document.getElementById('mt').textContent='Unlock '+cur.name;document.getElementById('ms').textContent=fmt(cur.price)+', one time payment';document.getElementById('modal').classList.add('on')}
-function closeM(){document.getElementById('modal').classList.remove('on')}
-function pay(){
- var p=document.getElementById('phone').value.replace(/\s/g,'');
- if(p.length<9){document.getElementById('note').textContent='Enter your M-Pesa number first.';return}
- open[cur.id]=true;closeM();render();
-}
-render();
-</script>
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
